@@ -1,0 +1,11 @@
+# WordPerfect reader for Word Prefect
+
+This is a local fork of the read path from [wpd-codec 5.1.28](https://www.npmjs.com/package/wpd-codec/v/5.1.28), published under the [MIT licence](LICENSE) by Joseph Mearman. No WordPerfect application code is included.
+
+The [upstream repository](https://github.com/ExaDev/documents.js/tree/main/packages/wpd-codec) is a monorepo. This fork selects the readable JavaScript modules from the [published archive](https://registry.npmjs.org/wpd-codec/-/wpd-codec-5.1.28.tgz). Its verified npm integrity value is `sha512-GKgs7yC/x4uZw38XsnCeyPkw6z6gXgt+h2h2fUWhUxRUwR4paBVHEj87ybym/alWUIkqkFhimbzhnN1e46LsBQ==`.
+
+* `stream/` retains the character tables, attribute, tab, end-of-line and character decoders from `dist/stream/`. The upstream README identifies [libwpd](https://sourceforge.net/p/libwpd/code/ci/master/tree/src/lib/) as the source of character correspondences. The tokenizer yields one token at a time and skips unused prefix identifiers after checking their bounds.
+* `reader.js` and `view.js` adapt the container, error and binary access modules for bare, unencrypted WordPerfect 6.x through X6 document streams. The reader checks the prefix and body bounds. OLE containers require conversion. This build never loads embedded files, executes document code or parses old passwords.
+* [Word Prefect's adapter](../../src/wpd.js) replaces the upstream document assembly with a bounded mapping into editor JSON. It omits hidden and invalid undo text. See the WordPerfect SDK references for [fixed functions](https://github.com/OneWingedShark/WordPerfect/blob/master/doc/SDK_Help/FileFormats/WPFF_xFixedLength.htm), [single-byte functions](https://github.com/OneWingedShark/WordPerfect/blob/master/doc/SDK_Help/FileFormats/WPFF_SingleByte.htm) and [hidden text](https://github.com/OneWingedShark/WordPerfect/blob/master/doc/SDK_Help/FileFormats/WPFF_D4-Character.htm).
+
+The result is an editable body-text copy. Compare the source before relying on it, including notes, list numbering, revision text, fields and tables. Never use conversion as a redaction tool. WPD export is outside this fork. Run `node --test tests/wpd.test.js` from the project root to check synthetic cases.

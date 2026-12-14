@@ -1,0 +1,212 @@
+.view-grip {
+  display: none;
+}
+@media screen {
+  body {
+    --view-size: 14px;
+    --view-pad: 0px;
+    --view-caption: max(11px, calc(var(--view-size) - 3px));
+    --view-label: max(12px, calc(var(--view-size) - 1px));
+  }
+  body[data-density='compact'] {
+    --view-pad: -4px;
+  }
+  body[data-density='roomy'] {
+    --view-pad: 4px;
+  }
+  /* Centre the paper between the two edge docks at the chosen reading width. */
+  #desk #paper {
+    max-width: var(--view-measure, 816px);
+  }
+  #desk #codes {
+    height: var(--view-codes);
+    max-height: 45%;
+    flex: none;
+    overflow: auto;
+  }
+
+  /* Keep the draggable hit area larger than the printed hairline. */
+  .view-grip {
+    --hit: 12px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 2;
+    flex: none;
+    width: var(--hit);
+    margin-inline: calc(-0.5 * var(--hit));
+    touch-action: none;
+    cursor: col-resize;
+    user-select: none;
+  }
+  .view-grip::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: min(36px, 20%);
+    background: var(--dim);
+  }
+  .view-grip[data-pane='codes'] {
+    cursor: row-resize;
+    width: auto;
+    height: var(--hit);
+    margin: calc(-0.5 * var(--hit)) 0;
+  }
+  .view-grip[data-pane='codes']::before {
+    width: min(36px, 20%);
+    height: 2px;
+  }
+  .view-grip:is(:focus-visible, :hover, .dragging) {
+    background: var(--hover);
+    outline: none;
+  }
+  .view-grip:is(:focus-visible, :hover, .dragging)::before {
+    background: var(--fg);
+    box-shadow: 0 0 0 1px var(--fg);
+  }
+  .no-left [data-pane='left'],
+  .no-right [data-pane='right'],
+  .view-grip:has(+ #codes[hidden]) {
+    display: none;
+  }
+
+  /* Interface settings must not change the editable document or proofs. */
+  body #left,
+  body #right,
+  body #desk #codes,
+  body #popup,
+  body #modal,
+  body #toast,
+  body #find {
+    font-size: var(--view-size);
+  }
+  body .navfoot button,
+  body .reviewhead button,
+  body #ask button.primary,
+  body #ask button:not(.primary),
+  body .actions button,
+  body .note,
+  body #codes .tokens,
+  body #modal small,
+  body #bar {
+    font-size: var(--view-label);
+  }
+  body .sidehead h2,
+  body .termshead,
+  body .scope,
+  body .when small,
+  body .log small,
+  body #ask .meta {
+    font-size: var(--view-caption);
+  }
+  body .number,
+  body .term small,
+  body .badge,
+  body .point {
+    font-size: max(11px, calc(var(--view-size) - 2px));
+  }
+  body .when h3,
+  body .log h3,
+  body .nothing h3 {
+    font-size: calc(var(--view-size) + 3px);
+  }
+  body .diff {
+    font-size: calc(var(--view-size) + 1px);
+  }
+  body #tabs button {
+    font-size: min(21px, calc(var(--view-size) + 4px));
+  }
+  body #tabs {
+    gap: min(24px, 6%);
+  }
+  body #ask .row,
+  body .reviewhead {
+    flex-wrap: wrap;
+  }
+  body #bar {
+    padding-block: calc(7px + var(--view-pad));
+  }
+  body .navitem {
+    padding-block: calc(9px + var(--view-pad));
+  }
+  body .navitem.term {
+    padding-block: calc(7px + var(--view-pad));
+  }
+  body .cardhead {
+    padding-block: calc(16px + var(--view-pad) * 2);
+  }
+  body .reviewhead,
+  body .note {
+    padding-block: calc(10px + var(--view-pad));
+  }
+  body .log,
+  body .nothing {
+    padding-block: calc(20px + var(--view-pad) * 2);
+  }
+
+  #view-settings {
+    accent-color: var(--fg);
+  }
+  #view-settings small {
+    color: var(--dim);
+  }
+  #view-settings label {
+    margin: 0;
+  }
+  .view-field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin: 16px 0 8px;
+  }
+  #view-settings input[type='range'] {
+    grid-column: 1 / -1;
+    border: 0;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    cursor: ew-resize;
+  }
+  .view-field output {
+    font: 500 var(--view-label)/1.4 var(--mono);
+  }
+  #view-settings .row {
+    margin-top: 20px;
+  }
+  #view-reset {
+    padding-left: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media screen and (pointer: coarse) {
+  .view-grip {
+    --hit: 22px;
+  }
+}
+@media screen and (min-width: 1111px) {
+  main #left {
+    width: var(--view-left, var(--left));
+  }
+}
+@media screen and (max-width: 1110px) {
+  .view-grip[data-pane='left'] {
+    display: none;
+  }
+}
+@media screen and (min-width: 761px) {
+  main #right {
+    width: var(--view-right, var(--right));
+  }
+}
+@media screen and (max-width: 760px) {
+  .view-grip[data-pane='right'] {
+    display: none;
+  }
+  body #bar {
+    padding-block: max(7px, calc(7px + var(--view-pad)));
+  }
+  body #tabs button {
+    font-size: min(18px, calc(var(--view-size) + 2px));
+  }
+}

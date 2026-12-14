@@ -1,0 +1,236 @@
+#modal:has(.wide-dialog) {
+  width: min(920px, 95vw);
+}
+.legal-grid,
+.paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--unit);
+}
+#legal h3 {
+  margin: 10px 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+#legal .item {
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+  min-width: 0;
+  height: auto;
+  text-align: left;
+  padding: 10px 5px;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+}
+#legal .item small {
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--dim);
+}
+#legal p.detail {
+  color: var(--dim);
+  white-space: pre-line;
+}
+#legal details {
+  border-block: 1px solid var(--line);
+  padding-block: 8px;
+  cursor: pointer;
+  margin: 14px 0;
+}
+#legal summary {
+  font-weight: 500;
+}
+#legal blockquote {
+  margin: 8px 0;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--fg);
+}
+.legal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block: 10px;
+}
+.legal-actions .item {
+  width: auto;
+  flex: 1;
+}
+.diff-sheet section {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0 18px;
+}
+.diff-sheet .paired > div {
+  font:
+    normal 17px/1.42 'Source Serif 4',
+    serif;
+  white-space: pre-wrap;
+}
+.diff-sheet .paired > div small,
+.diff-sheet section > small {
+  color: var(--dim);
+  font: 500 12px/1.6 var(--mono);
+}
+.diff-sheet ins,
+.diff-sheet del {
+  background: var(--wash);
+  text-decoration-thickness: 1.5px;
+}
+.diff-sheet ins {
+  text-underline-offset: 0.17em;
+}
+.diff-sheet del {
+  text-decoration-line: line-through;
+}
+#peek {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  width: min(338px, 94vw);
+  border: 1px solid var(--fg);
+  border-top-width: 4px;
+  padding: 14px;
+  background: var(--ground);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  max-height: 50dvh;
+  overflow: hidden;
+}
+#peek p {
+  margin: 6px 0;
+}
+#peek small {
+  font: 500 11px var(--mono);
+}
+#paper table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 12pt 0;
+}
+#paper td,
+#paper th {
+  border: 1px solid #555;
+  vertical-align: top;
+  padding: 4pt;
+  min-width: 1em;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+#paper :is(td, th) p {
+  margin: 0;
+}
+#paper th {
+  text-align: left;
+}
+#paper .selectedCell {
+  background: #eee;
+}
+#paper sup[data-footnote] {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+#printed-notes {
+  display: none;
+}
+#companion {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+#companion > .legal-actions {
+  padding: 0 var(--unit);
+}
+#companion strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.parallel-read,
+.parallel-page {
+  overflow: auto;
+  flex: 1;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+.parallel-page svg {
+  width: 100%;
+  background: #fff;
+  outline: 1px solid var(--line);
+}
+.parallel-read {
+  background: white;
+  color: black;
+  line-height: 1.5;
+  font-size: 16px;
+  padding-inline: 8%;
+  overflow-wrap: anywhere;
+}
+#left .navfoot .desk-switch {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: flex-start;
+}
+@media screen {
+  #paper [data-ref] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+  #paper [data-peek-term]:hover,
+  #paper [data-peek-ref]:hover {
+    background: var(--hover);
+  }
+  #paper .agreed {
+    background-image: linear-gradient(to bottom, transparent 89%, #ccc 89%, #ccc 96%, transparent 96%);
+  }
+  #paper .annotated {
+    box-shadow: inset 0 -3px 0 #aaa;
+  }
+}
+@media (max-width: 760px) {
+  body.parallel main {
+    flex-direction: column;
+  }
+  body.parallel #desk {
+    flex: 1.4;
+  }
+  body.parallel #companion {
+    border-top: 1px solid var(--line);
+  }
+  .legal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paired {
+    gap: 10px;
+  }
+  #legal .paired > div {
+    font-size: 15px;
+  }
+  #companion > .legal-actions {
+    margin: 3px;
+  }
+}
+@media print {
+  #peek,
+  #companion,
+  #paper .selectedCell:after {
+    display: none !important;
+  }
+  #printed-notes:not(:empty) {
+    display: block;
+    border-top: 1pt solid black;
+    font-size: 10pt;
+    padding-top: 5pt;
+  }
+  #paper table tr {
+    break-inside: avoid;
+  }
+}

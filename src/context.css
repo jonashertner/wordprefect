@@ -1,0 +1,72 @@
+#context-menu {
+  position: fixed;
+  z-index: 20;
+  width: min(max(272px, 19 * var(--view-size, 14px)), 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  background: var(--ground);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-top-width: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+.context-title {
+  font: 500 11px/16px var(--mono);
+  color: var(--dim);
+  padding: 8px 12px 6px;
+}
+#context-menu [role='group'] {
+  padding: 3px 0;
+}
+#context-menu [role='group'] + [role='group'] {
+  border-top: 1px solid var(--line);
+}
+#context-menu button {
+  font-size: var(--view-size, 14px);
+  line-height: 1.25;
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+}
+#context-menu kbd {
+  font: 500 11px/1.4 var(--mono);
+  white-space: nowrap;
+  color: var(--dim);
+}
+#context-menu .context-marks {
+  display: flex;
+  padding: 2px 5px;
+}
+#context-menu .context-marks button {
+  justify-content: center;
+  padding: 5px 0;
+}
+#context-menu button:enabled:hover,
+#context-menu button:focus-visible {
+  background: var(--wash);
+  outline-offset: -2px;
+}
+#context-menu [aria-checked='true'],
+#context-menu [aria-checked='true']:enabled:hover,
+#context-menu [aria-checked='true']:focus-visible {
+  background: var(--fg);
+  color: var(--ground);
+  outline-color: var(--ground);
+}
+@media (pointer: coarse) {
+  #context-menu button {
+    min-height: 44px;
+  }
+}
+@media print {
+  #context-menu {
+    display: none !important;
+  }
+}

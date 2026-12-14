@@ -1,0 +1,44 @@
+Word Prefect
+Version 0.5.0
+
+Open dist/WordPrefect.html for the offline editor. Use the fictional agreement to try a review. Click the document title to create or import a document. Click Word Prefect to see your documents. Choose Review for suggestions or More for formatting tools that do not fit on the toolbar. Your browser stores unencrypted copies. Use test material and export your drafts.
+
+Search with Ctrl+K or Command+K. Enter a command, phrase, clause or paragraph number. F6 and Shift+F6 move between panels. Use the arrow keys within the toolbar. Press Esc to leave Focus mode. Alt+F3 opens Reveal Codes. Select a code to see and change the affected formatting.
+
+Right-click a passage, outline entry, review card or printed paragraph for relevant actions. Shift+F10 opens the menu from the keyboard. Shift+right-click requests the browser menu.
+
+Tab indents selected paragraphs or a paragraph at the start, inserts a tab within a line, nests a list item or advances to the next table cell. Shift+Tab goes back. Press Esc then Tab to leave the document.
+
+Page numbers appear on the page as you type. Click the page count at the bottom or press Ctrl+G or Command+G to jump. A narrow window may wrap the text differently. The ≈ sign marks estimates for browser printing or a table row that spans sheets. Check Pages or your browser print preview before relying on page breaks.
+
+Open Layout and choose Page, or search for Page numbers. Choose a format and alignment. Expand Headers and footers to use %p for the current page and %n for the total. Turn off Show page numbers if your custom text already includes a counter. Choose Apply & preview to check it.
+
+Choose Negotiation at the foot of the outline or in the document menu. Name a version before sending a draft. Use Review a returned Word file with that exact baseline to distinguish tracked differences from possible untracked changes. Compare the source files yourself. The comparison covers supported paragraph text only.
+
+Use Agreed clauses to lock a provision. Insert live cross-references to headings and inspect definitions and previous wording in Reveal Codes. Choose Comments and internal notes to record a point. Internal notes stay local. Only open external comments appear in the dedicated Word comments and Open points exports.
+
+Use Work beside a preview to edit beside the printed page or another draft. Tables, notes and stationery adds tables, headers, footers and notes. Word uses footnotes and PDF uses endnotes. Use Templates and fonts for reusable settings and session fonts. Closing packet creates a ZIP of copies and optional blank signature pages.
+
+Choose View to adjust the workspace or drag a divider. Choose Layout to customise the page, body, title, heading styles and automatic numbering. Select Pages to read the printed sheets. Click a paragraph to edit it.
+
+Use Export and select Page preview to inspect each page at A4 or US Letter size. Select Download PDF for a searchable copy in your document colours with embedded type and no document metadata. If the embedded fonts cannot represent the document, use browser print with suitable system fonts. A browser or printer can add its own metadata and headers.
+
+Choose Connect AI for help. To review by file, select Agent exchange. The review file contains the whole draft. Share it only with an authorised service. Review every proposed change.
+
+Live editing needs Node.js 22 or newer and an AI app that supports local MCP servers. Unzip the download and open the WordPrefect folder. On Windows double-click Start-Windows.cmd. On a Mac run bash Start-Mac.command in Terminal in that folder. On Linux run sh Start-Linux.sh there. Open the address shown. Choose Connect AI in the local editor and follow the steps to add Word Prefect to your AI app.
+
+For manual setup, run these commands from the extracted WordPrefect folder. First run
+
+node dist/wordprefect-live.mjs --config
+
+Add the generated wordprefect entry to your client's MCP configuration. Then start the editor.
+
+node dist/wordprefect-live.mjs
+
+Open the local address it prints. The web, offline and live editions have separate browser storage. Use Export and Import to move a .wordprefect copy between them. Earlier document formats can still be imported.
+
+Choose Connect AI, then Read only, Comment only, Suggest only, Edit selected passages or Allow edits. Select the text first to limit where an agent can edit. Ask it to preview edits and explain the effect on other clauses. Give a trusted client the single-use code for connect_editor and a display name. The code expires in five minutes. All modes let the client read this entire draft. A client may transmit it to a remote service. Agent names are self-reported.
+
+Review proposals individually under Review. Changes records agent edits, including any you later undo. A batch of direct edits takes effect immediately and can be undone in one step. Reopen Connect AI to disconnect clients. Close the terminal process with Ctrl+C when finished.
+
+Review all wording yourself. Checks cover common English, German, French and Italian definitions and English drafting rules. They cannot verify legal meaning, sources or jurisdiction. Always compare imports to the original. WordPerfect import is limited to supported body streams. DOCX import produces an editable reading of revisions and can omit notes, comments and other content. Return in original Word file supports simple changes inside one text run per paragraph. It may retain hidden information and metadata. Inspect results and keep all originals.
