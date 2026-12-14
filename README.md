@@ -2,9 +2,9 @@
 
 Word Prefect is a browser-based legal editor for people and AI agents. Draft an agreement, check defined terms and cross-references, review a returned Word file and export a PDF. The local edition lets agents suggest or apply changes over the Model Context Protocol (MCP).
 
-[Open Word Prefect](https://jhertner.com/wordprefect) · [Download the local edition](https://jhertner.com/wordprefect/WordPrefect.zip) · [Build from source](#build-and-verification) · [Connect an agent](#edit-a-draft-with-an-agent-in-real-time)
+[Open Word Prefect](https://jhertner.com/wordprefect) · [Open on GitHub Pages](https://jonashertner.github.io/wordprefect/) · [Download the local edition](https://jhertner.com/wordprefect/WordPrefect.zip) · [Build from source](#build-and-verification) · [Connect an agent](#edit-a-draft-with-an-agent-in-real-time)
 
-**Prototype 0.5.0.** Try the fictional agreement first. The web edition saves drafts in unencrypted browser storage. Use test documents and keep a separate copy.
+**Prototype 0.5.0.** Try the fictional agreement first. Each site saves drafts separately in unencrypted browser storage. Use test documents. To switch sites, export a `.wordprefect` file and open it on the other site.
 
 ![Word Prefect showing a fictional services agreement, the outline and defined terms](examples/interface/01-editor.png)
 
